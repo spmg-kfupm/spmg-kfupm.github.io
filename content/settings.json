@@ -1,13 +1,13 @@
 {
-  "group_name": "Sustainable Polymer Manufacturing Group",
-  "short_name": "SPMG",
+  "group_name": "Smart Sustainable Polymer Manufacturing",
+  "short_name": "SSPM",
   "tagline": "Advancing sustainable manufacturing through additive manufacturing, recycled polymers, polymer composites, polymer coatings, digital twins, and machine learning-driven process optimization.",
   "department": "Department of Mechanical Engineering · KFUPM · Dhahran, Saudi Arabia",
   "logo": "/media/logo.png",
   "show_model_names": false,
   "show_empty_groups": false,
   "about": {
-    "text": "The Sustainable Polymer Manufacturing Group focuses on developing environmentally responsible polymer manufacturing technologies. Our work combines additive manufacturing, polymer recycling, high-performance composites, polymer coating, advanced characterization, and artificial intelligence to support circular and smart manufacturing.",
+    "text": "The Smart Sustainable Polymer Manufacturing group focuses on developing environmentally responsible polymer manufacturing technologies. Our work combines additive manufacturing, polymer recycling, high-performance composites, polymer coating, advanced characterization, and artificial intelligence to support circular and smart manufacturing.",
     "keywords": [
       "Additive Manufacturing",
       "Recycled Polymers",
