@@ -94,5 +94,21 @@
     "form": "Powder",
     "type": "Standard",
     "is_new": true
+  },
+  {
+    "name": "Biochar",
+    "form": "Pellets",
+    "type": "Biochar",
+    "is_new": true
+  },
+  {
+    "name": "CNT",
+    "form": "Pellets",
+    "is_new": true
+  },
+  {
+    "name": "Black Carbon",
+    "form": "Pellets",
+    "is_new": true
   }
 ]
