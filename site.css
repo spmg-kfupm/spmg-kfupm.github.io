@@ -239,3 +239,15 @@ footer .wrap.stack { justify-content: stretch; }
   .nav .wrap { flex-wrap: wrap; justify-content: flex-start; overflow: visible; }
   .nav a { padding: 15px 9px 13px; font-size: 14px; }
 }
+
+/* ---------- Research figures + products ---------- */
+body[data-page="research"] #researchList { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+.card.research { gap: 14px; }
+.rbody { display: grid; gap: 8px; min-width: 0; }
+.rfig { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.rfig a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #FFFFFF; }
+.rfig img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.rfigs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin-top: 6px; }
+.rfigs .rfig img { aspect-ratio: 4 / 3; }
+.rfig figcaption { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.hero h1 { max-width: 24ch; }

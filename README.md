@@ -1,4 +1,4 @@
-# Sustainable Polymer Manufacturing Group (SPMG) website
+# Smart Sustainable Polymer Manufacturing (SSPM) website
 
 Live site: https://spmg-kfupm.github.io (update if the organisation name differs)
 

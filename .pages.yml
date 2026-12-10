@@ -1,4 +1,4 @@
-# Admin panel (Pages CMS) for the SPMG website.
+# Admin panel (Pages CMS) for the SSPM website.
 # This file defines the forms shown at https://app.pagescms.org
 # Only the repository owner can change this file.
 
@@ -241,6 +241,41 @@ content:
         type: boolean
         default: false
 
+  # ---------------- PRODUCTS WE MADE ----------------
+  - name: products
+    label: Products We Made
+    type: file
+    path: content/products.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Product name
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: photo
+        label: Photo (landscape)
+        type: image
+        options:
+          path: media/products
+      - name: material
+        label: Material
+        description: e.g. Recycled PET, CF-PEEK
+        type: string
+      - name: process
+        label: Process
+        description: e.g. FFF 3D printing, dip coating
+        type: string
+      - name: year
+        label: Year
+        type: string
+      - name: link
+        label: Link (paper, news or video)
+        type: string
+
   # ---------------- RESEARCH AREAS ----------------
   - name: research
     label: Research Areas
@@ -256,6 +291,20 @@ content:
       - name: text
         label: Description
         type: text
+      - name: figures
+        label: Figures (optional)
+        description: Shown whole, never cropped. The first figure also appears on the Home page.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Figure
+            type: image
+            options:
+              path: media/research
+          - name: caption
+            label: Caption
+            type: string
 
   # ---------------- GROUP INFO & PAGES ----------------
   - name: settings

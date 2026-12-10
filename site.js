@@ -1,4 +1,4 @@
-/* SPMG website: shared script for every page.
+/* SSPM website: shared script for every page.
    Content comes from content/*.json (edited in the admin panel at app.pagescms.org).
    Each page has <body data-page="..."> and only renders the parts it contains. */
 (function () {
@@ -15,7 +15,7 @@
     ["join", "join.html", "Join Us", "Join the Group", "For prospective MS and PhD students, postdocs and undergraduates."],
     ["contact", "contact.html", "Contact", "Get in Touch", "Contact details and research profiles."]
   ];
-  var FILES = ["settings", "research", "equipment", "materials", "people", "publications", "events", "collaborations"];
+  var FILES = ["settings", "research", "equipment", "materials", "people", "publications", "events", "collaborations", "products"];
   var page = document.body.getAttribute("data-page") || "home";
 
   // Old single-page links (e.g. /#people) open the matching page.
@@ -62,22 +62,23 @@
 
   // ---------- Header, navigation, footer (built before content loads) ----------
   var current = PAGES.filter(function (p) { return p[0] === page; })[0] || PAGES[0];
+  var pageLabel = current[2];
   var navHtml = '<nav class="nav" aria-label="Main"><div class="wrap">' + PAGES.map(function (p) {
     return '<a href="' + p[1] + '"' + (p[0] === page ? ' aria-current="page"' : '') + '>' + esc(p[2]) + '</a>';
   }).join("") + '</div></nav>';
   var headHtml;
   if (page === "home") {
     headHtml = '<header class="hero"><div class="wrap">' +
-      '<div class="logo" id="logo"><span class="mono">SPMG</span></div>' +
-      '<h1 id="groupName">Sustainable Polymer Manufacturing Group</h1>' +
+      '<div class="logo" id="logo"><span class="mono">SSPM</span></div>' +
+      '<h1 id="groupName">Smart Sustainable Polymer Manufacturing</h1>' +
       '<p class="tagline" id="tagline"></p><p class="dept" id="dept"></p>' +
       '<div class="ctas"><a class="btn primary" href="collaborate.html">Collaborate with us</a><a class="btn ghost" href="join.html">Join the group</a></div>' +
       '</div></header>';
   } else {
     headHtml = '<header class="pagehead"><div class="wrap">' +
-      '<a class="brand" href="index.html"><div class="logo" id="logo"><span class="mono">SPMG</span></div><span id="groupName">Sustainable Polymer Manufacturing Group</span></a>' +
+      '<a class="brand" href="index.html"><div class="logo" id="logo"><span class="mono">SSPM</span></div><span id="groupName">Smart Sustainable Polymer Manufacturing</span></a>' +
       '<div><h1>' + esc(current[3]) + '</h1></div><p>' + esc(current[4]) + '</p></div></header>';
-    document.title = current[2] + " | Sustainable Polymer Manufacturing Group | KFUPM";
+    document.title = current[2] + " | Smart Sustainable Polymer Manufacturing | KFUPM";
   }
   $("site-header").innerHTML = headHtml + navHtml;
   var navWrap = document.querySelector(".nav .wrap"), active = document.querySelector('.nav a[aria-current="page"]');
@@ -86,13 +87,13 @@
   // ---------- Load content ----------
   Promise.all(FILES.map(function (f) {
     return fetch("content/" + f + ".json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) { if (f === "collaborations" && r.status === 404) return "[]"; throw new Error(f + ".json could not be loaded (" + r.status + ")"); }
+      if (!r.ok) { if ((f === "collaborations" || f === "products") && r.status === 404) return "[]"; throw new Error(f + ".json could not be loaded (" + r.status + ")"); }
       return r.text();
     }).then(function (t) {
       try { return JSON.parse(t); } catch (e) { throw new Error("content/" + f + ".json has a formatting mistake: " + e.message); }
     });
   })).then(function (d) {
-    render({ s: d[0] || {}, research: arr(d[1]), equipment: arr(d[2]), materials: arr(d[3]), people: arr(d[4]), pubs: arr(d[5]), events: arr(d[6]), collabs: arr(d[7]) });
+    render({ s: d[0] || {}, research: arr(d[1]), equipment: arr(d[2]), materials: arr(d[3]), people: arr(d[4]), pubs: arr(d[5]), events: arr(d[6]), collabs: arr(d[7]), products: arr(d[8]) });
   }).catch(function (e) {
     if (location.protocol === "file:") {
       showError("<strong>This page loads its content from the <code>content</code> folder, which browsers block when a file is opened directly.</strong> Open the online address instead: https://spmg-kfupm.github.io");
@@ -106,7 +107,7 @@
 
     // Header details
     if (S.logo) $("logo").innerHTML = '<img src="' + esc(src(S.logo)) + '" alt="' + esc(S.group_name || "") + ' logo">';
-    if (S.group_name) { $("groupName").textContent = S.group_name; if (page === "home") document.title = S.group_name + " | KFUPM"; }
+    if (S.group_name) { $("groupName").textContent = S.group_name; if (page === "home") document.title = S.group_name + " | KFUPM"; else document.title = pageLabel + " | " + S.group_name + " | KFUPM"; }
     if (has("tagline")) $("tagline").textContent = S.tagline || "";
     if (has("dept")) $("dept").textContent = S.department || "";
     if (has("stats")) {
@@ -122,9 +123,29 @@
     if (has("keywords")) $("keywords").innerHTML = arr(A.keywords).filter(Boolean).map(function (k) { return '<span class="chip">' + esc(k) + '</span>'; }).join("");
 
     // Research
+    function figHtml(f, cls) {
+      var u = esc(src(f.image));
+      return '<figure class="' + cls + '"><a href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="' + esc(f.caption || "Figure") + '" loading="lazy"></a>' + (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>';
+    }
     if (has("researchList")) $("researchList").innerHTML = D.research.map(function (r) {
-      return '<article class="card"><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p></article>';
+      var figs = arr(r.figures).filter(function (f) { return f && f.image; });
+      if (page === "home") figs = figs.slice(0, 1);
+      return '<article class="card research">' + (figs.length ? figHtml(figs[0], "rfig lead") : '') +
+        '<div class="rbody"><h3>' + esc(r.title) + '</h3><p>' + esc(r.text) + '</p>' +
+        (figs.length > 1 ? '<div class="rfigs">' + figs.slice(1).map(function (f) { return figHtml(f, "rfig"); }).join("") + '</div>' : '') +
+        '</div></article>';
     }).join("");
+
+    // Products we made
+    if (has("productList")) {
+      var pr = D.products.filter(function (p) { return p.name; });
+      $("productList").innerHTML = pr.length ? pr.map(function (p) {
+        var meta = [p.material, p.process, p.year].filter(Boolean).map(esc).join(" · ");
+        var photo = p.photo ? '<div class="photo"><img src="' + esc(src(p.photo)) + '" alt="' + esc(p.name) + '" loading="lazy" data-fallback="1"></div>' : '<div class="photo empty-photo"><span>Photo coming soon</span></div>';
+        return '<article class="machine">' + photo + '<div class="body">' + (meta ? '<span class="cat">' + meta + '</span>' : '') +
+          '<h3>' + link(p.name, p.link) + '</h3>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div></article>';
+      }).join("") : '<p class="empty">Products made in the lab will be shown here.</p>';
+    }
 
     // Equipment
     function machineCard(m) {
@@ -325,7 +346,7 @@
     $("site-footer").innerHTML = '<footer><div class="wrap stack"><div class="cols">' +
       '<div><b>' + esc(S.group_name || "") + '</b><span>' + esc(S.department || "") + '</span></div>' +
       '<div><b>Contact</b><span>' + esc(K.name || "") + '</span><span>' + esc(K.email || "") + '</span><span>' + esc(K.phone || "") + '</span></div>' +
-      '<div><b>Explore</b><a href="collaborate.html">Collaborate with us</a><a href="global-collaboration.html">Global collaboration</a><a href="join.html">Join the group</a><a href="publications.html">Publications</a></div>' +
+      '<div><b>Explore</b><a href="collaborate.html">Collaborate with us</a><a href="global-collaboration.html">Global collaboration</a><a href="join.html">Join the group</a><a href="publications.html">Publications</a><a href="research.html#products">Products we made</a></div>' +
       '</div><div class="base"><span>© ' + new Date().getFullYear() + ' ' + esc(S.group_name || "") + ', KFUPM. All rights reserved.</span>' +
       '<a href="https://app.pagescms.org" target="_blank" rel="noopener">Admin</a></div></div></footer>';
   }
