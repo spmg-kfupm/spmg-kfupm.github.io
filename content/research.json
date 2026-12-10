@@ -1,18 +1,26 @@
 [
   {
-    "title": "Sustainable Polymer Processing",
-    "text": "Development of greener material processing routes for virgin, recycled, and post-consumer polymers."
+    "title": "Polymer Recycling & Upcycling",
+    "text": "Turning plastic waste and agricultural by-products into high-value materials through mechanical recycling, compounding and upcycling into 3D printing filaments and functional composites.\nApplications: recycled filaments, automotive liners, crates and pallets, biochar from date seeds for EM composites"
   },
   {
-    "title": "Additive Manufacturing of Composites",
-    "text": "FFF, resin printing, high-temperature printing, and carbon-fiber reinforced polymer manufacturing."
+    "title": "Date Seed Bio-Composites",
+    "text": "Turning date seed waste into hard, low-friction, antibacterial polymer composites for 3D printing and molding.\nApplications: wear bushings, sliders, agricultural parts, medical splints"
   },
   {
-    "title": "Polymer Coating",
-    "text": "Surface modification and coating strategies for improving polymer functionality, adhesion, durability, and performance."
+    "title": "Electromagnetic Polymer Composites",
+    "text": "Conductive polymers filled with biochar and carbon black for EMI shielding, microwave absorption and anti-static parts.\nApplications: radar absorbers, drone electronics housings, fuel system connectors, wearable electrodes"
   },
   {
-    "title": "AI-Driven Manufacturing",
-    "text": "Machine learning models for process–structure–property mapping, defect prediction, and optimization."
+    "title": "Protective Dip Coatings for Oil & Gas",
+    "text": "Corrosion-resistant, anti-fouling and superhydrophobic dip coatings for steel and polymer parts in harsh oil and gas environments.\nApplications: flange bolts, valve stems, sucker rods, oil-water separation meshes"
+  },
+  {
+    "title": "High-Performance Polymers & Continuous Fiber Composites",
+    "text": "3D printing of PEEK and other high-temperature polymers, reinforced with continuous carbon or glass fibers, for lightweight parts that replace metal.\nApplications: aerospace brackets, oil and gas valve parts, drone arms, implant"
+  },
+  {
+    "title": "AI-Driven Process Optimization & Digital Twins",
+    "text": "Using AI and digital twins to choose materials, predict properties and optimize processing parameters across all of the group's materials.\nApplications: print parameter optimization, filler loading prediction, coating quality control"
   }
 ]
