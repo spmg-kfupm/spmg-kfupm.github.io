@@ -12,12 +12,12 @@
     "text": "Conductive polymers filled with biochar and carbon black for EMI shielding, microwave absorption and anti-static parts.\nApplications: radar absorbers, drone electronics housings, fuel system connectors, wearable electrodes"
   },
   {
-    "title": "Protective Dip Coatings for Oil & Gas",
-    "text": "Corrosion-resistant, anti-fouling and superhydrophobic dip coatings for steel and polymer parts in harsh oil and gas environments.\nApplications: flange bolts, valve stems, sucker rods, oil-water separation meshes"
-  },
-  {
     "title": "High-Performance Polymers & Continuous Fiber Composites",
     "text": "3D printing of PEEK and other high-temperature polymers, reinforced with continuous carbon or glass fibers, for lightweight parts that replace metal.\nApplications: aerospace brackets, oil and gas valve parts, drone arms, implant"
+  },
+  {
+    "title": "Protective Dip Coatings for Oil & Gas",
+    "text": "Corrosion-resistant, anti-fouling and superhydrophobic dip coatings for steel and polymer parts in harsh oil and gas environments.\nApplications: flange bolts, valve stems, sucker rods, oil-water separation meshes"
   },
   {
     "title": "AI-Driven Process Optimization & Digital Twins",
