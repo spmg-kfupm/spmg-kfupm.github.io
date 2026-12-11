@@ -5,6 +5,7 @@
   var PAGES = [
     ["home", "index.html", "Home", "", ""],
     ["research", "research.html", "Research", "Research Areas", "Our work spans sustainable processing, composites, coatings and data-driven manufacturing."],
+    ["products", "products.html", "Products", "Products We Made", "Parts, prototypes and materials produced in our lab."],
     ["equipment", "equipment.html", "Equipment", "Machines & Facilities", "Printing, recycling, testing and inspection equipment available in the lab."],
     ["materials", "materials.html", "Materials", "Polymer Feedstocks", "Standard, reinforced and high-performance feedstocks for additive manufacturing and recycling studies."],
     ["people", "people.html", "People", "Our Team", "Researchers and students working in the group, and our alumni."],
@@ -346,7 +347,7 @@
     $("site-footer").innerHTML = '<footer><div class="wrap stack"><div class="cols">' +
       '<div><b>' + esc(S.group_name || "") + '</b><span>' + esc(S.department || "") + '</span></div>' +
       '<div><b>Contact</b><span>' + esc(K.name || "") + '</span><span>' + esc(K.email || "") + '</span><span>' + esc(K.phone || "") + '</span></div>' +
-      '<div><b>Explore</b><a href="collaborate.html">Collaborate with us</a><a href="global-collaboration.html">Global collaboration</a><a href="join.html">Join the group</a><a href="publications.html">Publications</a><a href="research.html#products">Products we made</a></div>' +
+      '<div><b>Explore</b><a href="collaborate.html">Collaborate with us</a><a href="global-collaboration.html">Global collaboration</a><a href="join.html">Join the group</a><a href="publications.html">Publications</a><a href="products.html">Products we made</a></div>' +
       '</div><div class="base"><span>© ' + new Date().getFullYear() + ' ' + esc(S.group_name || "") + ', KFUPM. All rights reserved.</span>' +
       '<a href="https://app.pagescms.org" target="_blank" rel="noopener">Admin</a></div></div></footer>';
   }
